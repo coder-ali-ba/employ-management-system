@@ -1,0 +1,12 @@
+
+body{
+  background-color: #111;
+  color: #fff;
+}
+
+#taskList::-webkit-scrollbar {
+ display: none;
+}
+#tasks::-webkit-scrollbar {
+ display: none;
+}
