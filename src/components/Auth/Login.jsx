@@ -1,13 +1,34 @@
+import axios from "axios";
 import React, { useState } from "react";
+import { allApis, baseURL } from "../../utils/utility";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const submitHandler = (e) => {
+
+  const submitHandler = async(e) => {
     e.preventDefault();
-    console.log(email, password);
+
+    const obj ={
+      email ,
+      password
+    }
+    
+    const response = await axios.post(`${baseURL}/${allApis.loginApi}` ,obj )
+    console.log(response);
+    
+    
     setEmail("");
     setPassword("");
+    if(response.data.data.role === "admin"){
+      navigate("/admindashboard")
+    }else if(response.data.data.role === 'employee'){
+          navigate("/employeedashboard")
+    }
+     
+
   };
   return (
     <div className="h-screen w-screen flex items-center justify-center">
