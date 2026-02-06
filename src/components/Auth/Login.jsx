@@ -1,7 +1,8 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { allApis, baseURL } from "../../utils/utility";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 
 function Login() {
   const navigate = useNavigate()
@@ -18,16 +19,19 @@ function Login() {
     
     const response = await axios.post(`${baseURL}/${allApis.loginApi}` ,obj )
     console.log(response);
-    
-    
+    const token = response.data.token
+
+    Cookies.set("token" , token)
+
     setEmail("");
     setPassword("");
+
+    alert(response.data.message)
     if(response.data.data.role === "admin"){
       navigate("/admindashboard")
     }else if(response.data.data.role === 'employee'){
           navigate("/employeedashboard")
     }
-     
 
   };
   return (
@@ -42,7 +46,7 @@ function Login() {
           <input
             required
             className="placeholder:text-gray-400 bg-transparent outline-none border-2 border-emerald-600 rounded-full py-3 px-5 text-xl"
-            type="email"
+            type="text"
             placeholder="Enter your email"
             value={email}
             onChange={(e) => {
@@ -66,6 +70,7 @@ function Login() {
           >
             Login
           </button>
+          <Link to="/signup" className="mt-4">Signup</Link>
         </form>
       </div>
     </div>

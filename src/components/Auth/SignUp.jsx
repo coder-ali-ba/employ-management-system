@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import PermIdentityIcon from '@mui/icons-material/PermIdentity';
 import axios from "axios";
 import { allApis, baseURL } from "../../utils/utility";
-
+import { Link, useNavigate } from "react-router-dom";
 function SignUp() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -35,12 +36,15 @@ function SignUp() {
         }
     })
 
-    console.log(response);
+
+    alert(response.data.message)
     
     setEmail("");
     setPassword("");
     setName("");
     setFile(null)
+
+    navigate("/")
   };
   return (
     <div className="h-screen w-screen flex items-center justify-center">
@@ -88,6 +92,8 @@ function SignUp() {
               setPassword(e.target.value);
             }}
           />
+    
+
           <button
             className="outline-none bg-emerald-600 rounded-full py-3 px-5 text-xl mt-4"
             type="password"
@@ -95,6 +101,7 @@ function SignUp() {
           >
             SignUp
           </button>
+          <Link to="/" className="mt-4">Login</Link>
         </form>
       </div>
     </div>
