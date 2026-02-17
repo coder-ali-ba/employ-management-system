@@ -10,3 +10,9 @@ body{
 #tasks::-webkit-scrollbar {
  display: none;
 }
+#med::-webkit-scrollbar {
+ display: none;
+}
+#top::-webkit-scrollbar {
+ display: none;
+}

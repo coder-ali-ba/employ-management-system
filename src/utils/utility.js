@@ -7,7 +7,17 @@ const allApis ={
     createTaskApi : "admin/addtask",
     getallTaskApi : 'admin/getalltasks',
     getUsers : 'admin/getusers',
-    deleteTaskApi : 'admin/deletetask'
+    deleteTaskApi : 'admin/deletetask',
+
+    //Employee Apis
+    getMyTasks : "employee/getmytasks",
+    updateStatus : "employee/updatestatus",
+    updateStatusFailed : "employee/updatestatusfailed",
+    getMyAccount : 'employee/getmyaccount',
+    getUpcomminTasks : 'employee/getupcomming',
+    getPendingTasks : 'employee/getpendingtask',
+    getCompletedTasks : 'employee/getcompletedtask',
+    getfailTasks : 'employee/getfailedtask'
 }
 
 export {

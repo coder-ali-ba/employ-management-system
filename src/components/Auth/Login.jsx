@@ -18,7 +18,6 @@ function Login() {
     }
     
     const response = await axios.post(`${baseURL}/${allApis.loginApi}` ,obj )
-    console.log(response);
     const token = response.data.token
 
     Cookies.set("token" , token)

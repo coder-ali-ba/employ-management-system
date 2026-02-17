@@ -32,8 +32,6 @@ const CreateTask = () => {
     getUsersName()
   }, [])
 
-
-
   const handleSubmit = async(e) =>{
      e.preventDefault ()
 
@@ -51,12 +49,9 @@ const CreateTask = () => {
       headers :{
         Authorization : `Bearer ${Cookies.get("token")}`
       }
-     })
-
-      
+     })    
      alert(response.data.message)
 
-     
      setTaskTitle("")
      setDate("")
      setassignTo("")
@@ -68,17 +63,17 @@ const CreateTask = () => {
   }
 
   return (
-    <div className="mt-10">
+    <div className="sm:mt-10 mt-4">
       <form
-        className="flex w-full bg-[#1c1c1c] p-5 flex-wrap items-start justify-between"
+        className="pb-3 md:flex   w-full bg-[#1c1c1c] p-5 flex-wrap items-start justify-between"
         onSubmit={handleSubmit}
       >
-        <div className="w-1/2  ">
+        <div className="md:w-1/2 ">
           <div>
             <h3>Task Title</h3>
             <input
               type="text"
-              className="w-[90%] outline-0 border pl-1 rounded-sm"
+              className="w-[100%] md:w-[90%] outline-0 border pl-1 rounded-sm"
               placeholder="Make A UI DEsign"
               value={taskTitle}
               onChange={(e) => {
@@ -90,14 +85,14 @@ const CreateTask = () => {
             <h3>Date</h3>
             <input
               type="date"
-              className="w-[90%] outline-0 border pl-1 rounded-sm pr-2"
+              className="w-[100%] md:w-[90%] outline-0 border pl-1 rounded-sm pr-1"
               value={date}
               onChange={(e)=>{
                 setDate(e.target.value)
               }}
             />
           </div>
-          <div className="mt-4 flex justify-between w-[90%] border pl-1 rounded-sm ">
+          <div className="mt-4 flex justify-between w-[100%] md:w-[90%] border pl-1 rounded-sm ">
             <h3>Assign To</h3>
             <select
              value={assignTo}
@@ -120,7 +115,7 @@ const CreateTask = () => {
             <input
               type="text"
               placeholder="des, dev etc"
-              className="w-[90%] outline-0 border pl-1 rounded-sm pr-2"
+              className="w-[100%] md:w-[90%] outline-0 border pl-1 rounded-sm pr-2"
               value={category}
               onChange={(e)=>{
                 setCategory(e.target.value)
@@ -129,11 +124,11 @@ const CreateTask = () => {
           </div>
         </div>
 
-        <div className="w-1/2 ">
+        <div className="md:w-1/2 ">
           <h3>Description</h3>
           <textarea
             placeholder="Description"
-            className="w-[90%] mt-2 outline-0 border pl-1 rounded-sm pr-2
+            className="w-[100%]  outline-0 border pl-1 rounded-sm pr-2
              h-[145px]"
              value={description}
              onChange={(e)=>{
@@ -142,7 +137,7 @@ const CreateTask = () => {
           ></textarea>
           <button
             type="submit"
-            className="bg-emerald-400 w-[90%] mt-1 py-2 font-semibold cursor-pointer hover:bg-emerald-600"
+            className="bg-emerald-400 w-[100%] mt-1 py-2 font-semibold cursor-pointer hover:bg-emerald-600"
           >
             Create Task
           </button>

@@ -9,7 +9,7 @@ function AdminDashboard() {
 
   
   return (
-    <div className=" w-full p-10">
+    <div className=" w-full pt-3 px-10">
       <Header />
       <CreateTask />
       <AllTask />
